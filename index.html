@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Goal Tracker – Set Goals, Track Progress &amp; Stay Focused</title>
+<meta name="description" content="Plan your 2027 goals, track your progress, set personal milestones and stay motivated with a free, private 2027 goal tracker.">
+<meta name="robots" content="index, follow">
+<!-- TODO: replace https://example.com with your real domain after deploying to GitHub Pages -->
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 Goal Tracker">
+<meta property="og:title" content="2027 Goal Tracker – Set Goals, Track Progress &amp; Stay Focused">
+<meta property="og:description" content="Plan your 2027 goals, track your progress, set personal milestones and stay motivated with a free, private 2027 goal tracker.">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 Goal Tracker – Set Goals, Track Progress &amp; Stay Focused">
+<meta name="twitter:description" content="Plan your 2027 goals, track your progress and stay motivated with a free, private 2027 goal tracker.">
+<meta name="twitter:image" content="https://example.com/assets/og-image.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#0f1226">
+<link rel="preload" href="style.css" as="style">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "2027 Goal Tracker",
+      "url": "https://example.com/",
+      "description": "Plan your 2027 goals, track your progress, set personal milestones and stay motivated with a free, private 2027 goal tracker."
+    },
+    {
+      "@type": "WebApplication",
+      "name": "2027 Goal Tracker",
+      "url": "https://example.com/",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "description": "A free, private, offline-capable 2027 goal tracker. Add unlimited goals, milestones and deadlines, track progress and get daily reminders.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="offline-banner" class="offline-banner" hidden>You are offline. Do not worry — everything still works and your goals stay safe on this device.</div>
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">2027</span>
+      <span class="brand-text">Your Goals. Your Year.</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" aria-current="page">Tracker</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="goal-setting-guide.html">Goal Guide</a></li>
+      <li><a href="2027-countdown.html">Countdown</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="install-btn" class="btn ghost small" type="button" hidden>Install App</button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark and light mode">&#9681;</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero container" aria-labelledby="hero-h">
+    <p class="eyebrow">Free &middot; Private &middot; Works Offline</p>
+    <h1 id="hero-h">2027 Goal Tracker</h1>
+    <p class="tagline">Your Goals. Your Year.</p>
+    <p class="tagline-2">Dream it. Plan it. Track it. Achieve it.</p>
+    <a href="#app" class="btn primary big" id="cta-start">Start My 2027 Journey</a>
+  </section>
+
+  <!-- LIVE COUNTDOWN -->
+  <section class="container section" id="countdown" aria-labelledby="cd-h">
+    <h2 id="cd-h" class="section-title">Live 2027 Countdown</h2>
+    <div class="cd-grid">
+      <article class="card cd-card">
+        <h3 id="cd1-label">Time until 2027 begins</h3>
+        <div class="cd-units" id="cd1" role="timer" aria-live="off"></div>
+      </article>
+      <article class="card cd-card">
+        <h3 id="cd2-label">Time left in 2027</h3>
+        <div class="cd-units" id="cd2" role="timer" aria-live="off"></div>
+      </article>
+    </div>
+    <div class="card progress-card">
+      <div class="progress-head"><span>Year progress</span><strong id="year-progress-label">0%</strong></div>
+      <div class="bar year-bar"><span id="year-progress-bar" style="width:0%"></span></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="container section" id="dashboard" aria-labelledby="dash-h">
+    <h2 id="dash-h" class="section-title">Your Dashboard</h2>
+    <p class="motivation" id="daily-quote"></p>
+    <div class="stats-grid" id="stats"></div>
+    <div class="two-col">
+      <article class="card">
+        <h3>Upcoming deadlines</h3>
+        <ul id="upcoming" class="plain-list"></ul>
+      </article>
+      <article class="card">
+        <h3>Recently updated</h3>
+        <ul id="recent" class="plain-list"></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- GOAL APP -->
+  <section class="container section" id="app" aria-labelledby="app-h">
+    <h2 id="app-h" class="section-title">My 2027 Goals</h2>
+    <p id="goal-count" class="muted" aria-live="polite"></p>
+
+    <form id="goal-form" class="card form-card" autocomplete="off">
+      <input type="hidden" id="g-id">
+      <div class="form-grid">
+        <label class="fg-wide">Goal title
+          <input type="text" id="g-title" required minlength="2" maxlength="120" placeholder="e.g. Run my first marathon">
+        </label>
+        <label class="fg-wide">Description
+          <textarea id="g-desc" rows="2" maxlength="500" placeholder="Why does this goal matter? Add details..."></textarea>
+        </label>
+        <label>Category
+          <select id="g-category"></select>
+        </label>
+        <label>Priority
+          <select id="g-priority"></select>
+        </label>
+        <label>Target date
+          <input type="date" id="g-date" min="2027-01-01" max="2027-12-31">
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn primary" id="g-save">Add Goal</button>
+        <button type="button" class="btn ghost" id="g-cancel" hidden>Cancel editing</button>
+      </div>
+    </form>
+
+    <div class="card filters" role="search">
+      <input type="search" id="f-search" placeholder="Search goals..." aria-label="Search goals">
+      <select id="f-category" aria-label="Filter by category"><option value="all">All categories</option></select>
+      <select id="f-priority" aria-label="Filter by priority"><option value="all">All priorities</option></select>
+      <select id="f-status" aria-label="Filter by status">
+        <option value="all">All statuses</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+        <option value="overdue">Overdue</option>
+      </select>
+      <select id="f-sort" aria-label="Sort goals">
+        <option value="created-desc">Newest first</option>
+        <option value="created-asc">Oldest first</option>
+        <option value="deadline-asc">Deadline (soonest)</option>
+        <option value="deadline-desc">Deadline (latest)</option>
+        <option value="priority">Priority (high first)</option>
+      </select>
+    </div>
+
+    <div id="goals-list"></div>
+  </section>
+
+  <!-- REMINDERS -->
+  <section class="container section" id="reminders" aria-labelledby="rem-h">
+    <h2 id="rem-h" class="section-title">Daily Reminders</h2>
+    <div class="card">
+      <h3>Daily motivational reminder</h3>
+      <p class="muted">A gentle nudge each morning. Default time: 6:00 AM in your own timezone.</p>
+      <div class="rem-row">
+        <label class="switch"><input type="checkbox" id="rem-enable"><span>Enable daily reminders</span></label>
+        <label>Reminder time <input type="time" id="rem-time" value="06:00"></label>
+        <button class="btn ghost" id="rem-permission" type="button">Enable notifications</button>
+      </div>
+      <p id="rem-permission-state" class="muted" aria-live="polite"></p>
+      <p class="note"><strong>Honest limitation:</strong> no browser website can guarantee notifications while it is fully
+      closed or the device is offline. Reminders are checked while this page (or the installed app) is running, and may be
+      delayed by battery savers. A future version can add server-based Web Push for reliable delivery.</p>
+    </div>
+  </section>
+
+  <!-- DATA & PRIVACY -->
+  <section class="container section" id="data" aria-labelledby="data-h">
+    <h2 id="data-h" class="section-title">Backup &amp; Privacy</h2>
+    <div class="card data-actions">
+      <button id="btn-export" class="btn ghost" type="button">Export Backup (JSON)</button>
+      <label class="btn ghost">Import Backup
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </label>
+      <button id="btn-clear" class="btn danger" type="button">Clear All Data</button>
+      <button id="update-btn" class="btn primary" type="button" hidden>Update available &mdash; Refresh</button>
+    </div>
+    <p class="muted">All data lives only in your browser (LocalStorage) &mdash; no account, no servers, no tracking.
+    Export a backup regularly: clearing your browser storage deletes your goals. Read the
+    <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <strong>2027</strong> &mdash; Your Goals. Your Year.
+      <p class="muted small">Dream it. Plan it. Track it. Achieve it.</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <a href="index.html">Tracker</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="goal-setting-guide.html">Goal Setting Guide</a>
+      <a href="2027-resolutions.html">2027 Resolutions</a>
+      <a href="2027-countdown.html">2027 Countdown</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+  <p class="container muted small">&copy; <span id="year"></span> 2027 Goal Tracker. Your data never leaves your device.</p>
+</footer>
+
+<!-- Bottom mobile navigation -->
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <a href="#dashboard"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="#app"><svg aria-hidden="true"><use href="#i-target"/></svg><span>Goals</span></a>
+  <button id="bn-add" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>Add</span></button>
+  <a href="#countdown"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Timer</span></a>
+  <a href="#data"><svg aria-hidden="true"><use href="#i-dots"/></svg><span>More</span></a>
+</nav>
+
+<!-- SVG icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 17a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6 4.2 2.4-.9 1.6L11 14V7h2z"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path fill="currentColor" d="M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+</svg>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="container" style="padding:1rem">The 2027 Goal Tracker needs JavaScript to store and manage your goals. Please enable JavaScript.</p></noscript>
+<script src="script.js" defer></script>
+</body>
+</html>

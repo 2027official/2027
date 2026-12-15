@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works – 2027 Goal Tracker Guide</title>
+<meta name="description" content="Learn how the 2027 goal tracker works: set unlimited goals, add milestones, track progress, get 6 AM reminders and use it fully offline.">
+<meta name="robots" content="index, follow">
+<!-- TODO: replace https://example.com with your real GitHub Pages domain -->
+<link rel="canonical" href="https://example.com/how-it-works.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How It Works – 2027 Goal Tracker Guide">
+<meta property="og:description" content="Learn how the 2027 goal tracker works: set unlimited goals, add milestones, track progress, get 6 AM reminders and use it fully offline.">
+<meta property="og:url" content="https://example.com/how-it-works.html">
+<meta property="og:image" content="https://example.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<meta name="theme-color" content="#0f1226">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Home","item":"https://example.com/"},
+ {"@type":"ListItem","position":2,"name":"How It Works","item":"https://example.com/how-it-works.html"}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">2027</span><span class="brand-text">Your Goals. Your Year.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Tracker</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="goal-setting-guide.html">Goal Guide</a></li>
+      <li><a href="2027-countdown.html">Countdown</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions"><button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark and light mode">&#9681;</button></div>
+  </nav>
+</header>
+<main id="main">
+<section class="container page-hero">
+  <p class="eyebrow">Getting started</p>
+  <h1>How the 2027 Goal Tracker Works</h1>
+  <p class="lead">From first visit to daily habit in five simple steps. Everything runs in your browser — no account, no install wizard, no learning curve.</p>
+</section>
+<section class="container prose">
+  <h2>1. Open the tracker and set your first goal</h2>
+  <p>Visit the <a href="index.html">2027 Goal Tracker</a> and press <strong>Start My 2027 Journey</strong>. Give your goal a title, an optional description, a category (Health, Career, Finance, Travel and more), a priority and a target date inside 2027. Press <strong>Add Goal</strong> — that is it.</p>
+  <h2>2. Break big goals into milestones</h2>
+  <p>Large goals fail because they are vague. Each goal card lets you add milestones and subtasks, and your progress bar fills automatically as you tick them off. Ten milestones at ten percent each is far easier than one goal at a hundred.</p>
+  <h2>3. Watch your dashboard come alive</h2>
+  <p>The dashboard shows your total, completed, pending and overdue goals at a glance, your overall completion percentage, the next five deadlines, your most recently updated goals and a fresh motivational message every day of the year.</p>
+  <h2>4. Get your 6:00 AM reminder</h2>
+  <p>Enable daily reminders and the app asks your browser for notification permission before anything is scheduled. The default time is 6:00 AM in your local timezone — change it to any time that suits your routine. The app remembers which day it last reminded you, so you never get duplicates.</p>
+  <div class="card tip">
+    <p><strong>Honest limitation:</strong> browser-based apps cannot guarantee notifications while fully closed or offline. Reminders are checked while the page or installed app is running. A future version may add Web Push with a server for guaranteed delivery.</p>
+  </div>
+  <h2>5. Install it and go offline</h2>
+  <p>On Android, Chrome will offer <strong>Add to Home Screen</strong>; on desktop, click the install icon in the address bar. Once installed, 2027 launches like a native app and works completely offline thanks to its service worker.</p>
+  <h2>Stay in control of your data</h2>
+  <ul>
+    <li><strong>Export Backup</strong> downloads all your goals and settings as a JSON file.</li>
+    <li><strong>Import Backup</strong> restores them on any device — the file is validated before anything is replaced.</li>
+    <li><strong>Clear All Data</strong> wipes everything from this browser after two confirmations.</li>
+  </ul>
+  <p>Because data lives in LocalStorage, clearing your browser's site data will delete your goals — keep an exported backup if you switch browsers or devices.</p>
+  <div class="card"><p><strong>Tip:</strong> read our <a href="goal-setting-guide.html">Goal Setting Guide</a> for a simple, proven framework that makes 2027 goals actually stick.</p></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><strong>2027</strong> &mdash; Your Goals. Your Year.
+      <p class="muted small">Dream it. Plan it. Track it. Achieve it.</p></div>
+    <nav aria-label="Footer navigation">
+      <a href="index.html">Tracker</a><a href="how-it-works.html">How It Works</a>
+      <a href="goal-setting-guide.html">Goal Setting Guide</a><a href="2027-resolutions.html">2027 Resolutions</a>
+      <a href="2027-countdown.html">2027 Countdown</a><a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a>
+    </nav>
+  </div>
+  <p class="container muted small">&copy; <span class="yr"></span> 2027 Goal Tracker. Your data never leaves your device.</p>
+</footer>
+<script>
+document.querySelectorAll('.yr').forEach(function(n){n.textContent=new Date().getFullYear();});
+document.querySelectorAll('.theme-toggle').forEach(function(b){b.addEventListener('click',function(){
+  var h=document.documentElement, t=h.dataset.theme==='dark'?'light':'dark';
+  h.dataset.theme=t; try{localStorage.setItem('y2027.settings', JSON.stringify({theme:t, reminder:{enabled:false,time:'06:00'}, reminderSentOn:''}));}catch(e){}
+});});
+
+</script>
+</body>
+</html>

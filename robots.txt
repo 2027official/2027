@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: replace with your real domain after deploying to GitHub Pages
+Sitemap: https://example.com/sitemap.xml

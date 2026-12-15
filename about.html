@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About 2027 – Free, Private & Offline Goal Tracker</title>
+<meta name="description" content="Meet 2027: a free, private, offline-capable goal tracker that stores everything in your browser. No accounts, no ads, no data collection.">
+<meta name="robots" content="index, follow">
+<!-- TODO: replace https://example.com with your real GitHub Pages domain -->
+<link rel="canonical" href="https://example.com/about.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="About 2027 – Free, Private & Offline Goal Tracker">
+<meta property="og:description" content="Meet 2027: a free, private, offline-capable goal tracker that stores everything in your browser. No accounts, no ads, no data collection.">
+<meta property="og:url" content="https://example.com/about.html">
+<meta property="og:image" content="https://example.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<meta name="theme-color" content="#0f1226">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Home","item":"https://example.com/"},
+ {"@type":"ListItem","position":2,"name":"About","item":"https://example.com/about.html"}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">2027</span><span class="brand-text">Your Goals. Your Year.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Tracker</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="goal-setting-guide.html">Goal Guide</a></li>
+      <li><a href="2027-countdown.html">Countdown</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions"><button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark and light mode">&#9681;</button></div>
+  </nav>
+</header>
+<main id="main">
+<section class="container page-hero">
+  <p class="eyebrow">About the project</p>
+  <h1>About 2027 — a goal tracker that respects you</h1>
+  <p class="lead">2027 is a free, private, open-by-design annual goal tracker. No accounts. No servers holding your dreams. Just you, your browser, and a plan for the year ahead.</p>
+</section>
+<section class="container prose">
+  <h2>Why we built 2027</h2>
+  <p>Most goal apps want your email before they show you a single checkbox. Your ambitions end up on someone else's database, behind a paywall, or inside an app that stops working the day the startup shuts down. We wanted the opposite: a beautiful tool that works instantly, stores everything on your own device, and belongs to no one but you.</p>
+  <p>2027 runs entirely in your browser as a Progressive Web App. Add it to your home screen and it behaves like a native app — launch icon, fullscreen experience, offline support — without an app store, a download, or a sign-up form.</p>
+  <h2>What makes 2027 different</h2>
+  <ul>
+    <li><strong>Truly private.</strong> Your goals are saved in your browser's LocalStorage. They are never uploaded, transmitted, or visible to us — or to anyone else.</li>
+    <li><strong>Free forever.</strong> No premium tiers, no trials, no feature gates. Unlimited goals, milestones and reminders.</li>
+    <li><strong>Works offline.</strong> Plan on a plane, track on a train. A service worker keeps the full app available without a connection.</li>
+    <li><strong>Honest by design.</strong> We explain the real limits of browser reminders instead of over-promising. No dark patterns, no fake streaks, no manipulation.</li>
+    <li><strong>Yours to keep.</strong> Export everything as JSON any time. Your data is a file you own, not a record you rent.</li>
+  </ul>
+  <h2>How it stays free</h2>
+  <p>2027 is a static website hosted on GitHub Pages. Static hosting of HTML, CSS and JavaScript costs essentially nothing, which means there is no need to sell your attention or your data. There are no ads and no analytics scripts on this site.</p>
+  <h2>The philosophy</h2>
+  <p>Software should be a quiet tool, not a demanding roommate. 2027 will never beg you to come back, never shame you for a quiet week, and never rank your life against strangers. It opens when you open it, remembers everything you told it, and stays out of your way.</p>
+  <p>Dream it. Plan it. Track it. Achieve it.</p>
+  <div class="card tip">
+    <p><strong>Ready to begin?</strong> <a href="index.html">Open the 2027 Goal Tracker</a> and set your first goal — it takes less than a minute.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><strong>2027</strong> &mdash; Your Goals. Your Year.
+      <p class="muted small">Dream it. Plan it. Track it. Achieve it.</p></div>
+    <nav aria-label="Footer navigation">
+      <a href="index.html">Tracker</a><a href="how-it-works.html">How It Works</a>
+      <a href="goal-setting-guide.html">Goal Setting Guide</a><a href="2027-resolutions.html">2027 Resolutions</a>
+      <a href="2027-countdown.html">2027 Countdown</a><a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a>
+    </nav>
+  </div>
+  <p class="container muted small">&copy; <span class="yr"></span> 2027 Goal Tracker. Your data never leaves your device.</p>
+</footer>
+<script>
+document.querySelectorAll('.yr').forEach(function(n){n.textContent=new Date().getFullYear();});
+document.querySelectorAll('.theme-toggle').forEach(function(b){b.addEventListener('click',function(){
+  var h=document.documentElement, t=h.dataset.theme==='dark'?'light':'dark';
+  h.dataset.theme=t; try{localStorage.setItem('y2027.settings', JSON.stringify({theme:t, reminder:{enabled:false,time:'06:00'}, reminderSentOn:''}));}catch(e){}
+});});
+
+</script>
+</body>
+</html>
